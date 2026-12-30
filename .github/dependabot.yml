@@ -13,3 +13,6 @@ updates:
       # Kotlin 2.5 can't build for iOS on an Intel Mac. See gradle/libs.versions.toml.
       - dependency-name: "org.jetbrains.kotlin*"
         versions: [">= 2.5"]
+      # Kotlin 2.4 is tested up to Gradle 9.7. Raise the two together.
+      - dependency-name: "gradle-wrapper"
+        versions: [">= 9.8"]
