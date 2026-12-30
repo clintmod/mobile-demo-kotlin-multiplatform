@@ -1,0 +1,24 @@
+[versions]
+# Kotlin 2.5 can't build for iOS on an Intel Mac, so this stays on 2.4 while someone here has one.
+kotlin = "2.4.21"
+# Newer than what Kotlin 2.4 is tested with, which ends at 9.3.1. That one brings in build tools with
+# dozens of known vulnerabilities. https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html
+agp = "9.5.3"
+android-compileSdk = "37"
+android-compileSdkMinor = "1"
+android-minSdk = "26" # Android 8. Older versions no longer get security fixes
+android-targetSdk = "37"
+androidx-activity = "1.13.1"
+androidx-compose-bom = "2026.12.00"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidx-compose-bom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

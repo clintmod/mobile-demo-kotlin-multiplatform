@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: bundler
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: gradle
+    directory: /
+    schedule: { interval: weekly }
+    ignore:
+      # Kotlin 2.5 can't build for iOS on an Intel Mac. See gradle/libs.versions.toml.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.5"]

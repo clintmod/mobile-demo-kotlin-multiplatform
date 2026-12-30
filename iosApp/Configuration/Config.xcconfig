@@ -1,0 +1,4 @@
+// For a build on a laptop. The pipeline passes its own values to xcodebuild, and those win.
+MARKETING_VERSION = 0.0.0
+CURRENT_PROJECT_VERSION = 1
+GIT_SHA =

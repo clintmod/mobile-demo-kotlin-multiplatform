@@ -1,0 +1,17 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true # a newer push makes the old run pointless
+
+jobs:
+  kotlin-multiplatform:
+    uses: clintmod/mobile-workflows/.github/workflows/kotlin-multiplatform-check.yml@main
