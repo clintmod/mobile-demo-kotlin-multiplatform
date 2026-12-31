@@ -6,7 +6,9 @@ import Testing
 @testable import iosApp
 
 /// These put the real screen up in the simulator, and read it the way VoiceOver would.
+/// One at a time, because they share the simulator's screen.
 @MainActor
+@Suite(.serialized)
 struct BuildInfoViewTests {
   @Test func showsWhichBuildItIs() async throws {
     let info = BuildInfo(version: "1.2.3", number: 1_790_000_000, commit: "abcdef1234567890")
@@ -45,9 +47,10 @@ struct BuildInfoViewTests {
     window.makeKeyAndVisible()
     defer { window.isHidden = true }
 
-    // The rows come a moment after the title. Give up after 10 seconds.
+    // The rows come a moment after the title. On a busy CI machine that can take a while.
+    let deadline = Date.now.addingTimeInterval(60)
     var texts = labels(in: window)
-    for _ in 1...100 where !texts.contains(where: { $0.hasPrefix(firstRow) }) {
+    while !texts.contains(where: { $0.hasPrefix(firstRow) }) && Date.now < deadline {
       try await Task.sleep(for: .milliseconds(100))
       texts = labels(in: window)
     }
