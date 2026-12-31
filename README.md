@@ -2,7 +2,7 @@
 
 A tiny Kotlin Multiplatform app that ships through the same pipelines as [the Flutter one](https://github.com/clintmod/mobile-demo-flutter). They're in [mobile-workflows](https://github.com/clintmod/mobile-workflows).
 
-The app shows its own version, build number and commit, so you can trace what's on the phone back to the code. The logic is shared Kotlin, and each platform has its own screen.
+The app shows its own version, build number, build time and commit, so you can trace what's on the phone back to the code. The logic is shared Kotlin, and each platform has its own screen.
 
 | Folder | What's in it |
 |---|---|
@@ -34,7 +34,20 @@ To run the Android app, use `./gradlew :androidApp:installDebug`. For the iOS ap
 
 **Kotlin stays on 2.4 for now.** Kotlin 2.5 can't build for iOS on an Intel Mac. CI runs on Apple Silicon, so this only matters on a laptop.
 
-Every library is pinned, with a checksum, and so is Kotlin's compiler for iOS. After an update to Gradle, Kotlin or the Android plugin, run `mise run checksums` on a Mac, or the build will refuse the new files.
+## Tests
+
+| Tests | What they check | Where they run |
+|---|---|---|
+| [sharedLogic](sharedLogic/src/commonTest) | The build number, the build time and the commit, with good and bad values | On Java, and again on a simulator, because another compiler builds them for iOS |
+| [androidApp](androidApp/src/test) | What the screen shows, and that the app opens | On Java, with [Robolectric](https://robolectric.org). No emulator |
+| [iosApp](iosApp/iosAppTests) | That Swift gets the right answers from the Kotlin code, and what the screen shows | On a simulator |
+
+## Libraries
+
+- [kotlinx-datetime](https://github.com/Kotlin/kotlinx-datetime), in the shared code, shows the build time in the phone's time zone. Kotlin's standard library has no time zones.
+- [DeviceKit](https://github.com/devicekit/DeviceKit), a Swift package in the iOS app, shows the phone's model. iOS itself only says "iPhone".
+
+Every Kotlin and Android library is pinned, with a checksum, and so is Kotlin's compiler for iOS. After an update to any of them, run `mise run checksums` on a Mac, or the build will refuse the new files. The Swift package is pinned to a commit, in `Package.resolved`.
 
 ## Releasing
 
