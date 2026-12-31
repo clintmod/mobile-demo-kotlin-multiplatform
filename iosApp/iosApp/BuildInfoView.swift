@@ -1,3 +1,4 @@
+import DeviceKit
 import SharedLogic
 import SwiftUI
 
@@ -14,6 +15,8 @@ struct BuildInfoView: View {
           LabeledContent("Build number", value: String(info.number))
           LabeledContent("Built at", value: info.builtAt)
           LabeledContent("Commit", value: info.shortCommit)
+          // The model, like "iPhone 16 Pro". iOS itself only says "iPhone".
+          LabeledContent("Device", value: Device.current.description)
         }
       }
       .navigationTitle("KMP Pipeline Demo")
