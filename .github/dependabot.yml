@@ -16,3 +16,8 @@ updates:
       # Kotlin 2.4 is tested up to Gradle 9.7. Raise the two together.
       - dependency-name: "gradle-wrapper"
         versions: [">= 9.8"]
+      # Each version of Robolectric wants one exact version of this. See gradle/libs.versions.toml.
+      - dependency-name: "org.robolectric:android-all-instrumented"
+  - package-ecosystem: swift # reads the Package.resolved inside the Xcode project
+    directory: /iosApp
+    schedule: { interval: weekly }
