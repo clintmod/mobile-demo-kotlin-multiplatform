@@ -10,12 +10,23 @@ android-minSdk = "26" # Android 8. Older versions no longer get security fixes
 android-targetSdk = "37"
 androidx-activity = "1.13.1"
 androidx-compose-bom = "2026.12.00"
+kotlinx-datetime = "0.9.1"
+robolectric = "4.18.1"
+# The Android that Robolectric runs the tests on. Each version of Robolectric wants one exact version
+# of this, so change the two together: https://github.com/robolectric/robolectric/blob/robolectric-4.18.1/robolectric/src/main/java/org/robolectric/plugins/DefaultSdkProvider.java
+# Android 16 and later need Java 21, and this project is on 17.
+robolectric-android = "15-robolectric-14663667-2-i7"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidx-compose-bom" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+robolectric-android = { module = "org.robolectric:android-all-instrumented", version.ref = "robolectric-android" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

@@ -6,6 +6,15 @@ plugins {
 // The pipeline sets these. Passwords never go in a file.
 fun pipeline(name: String) = providers.environmentVariable(name).orNull
 
+// Robolectric runs the screen tests without a phone, on a copy of Android it would download by itself.
+// Gradle gets it instead, so that it's cached and its checksum is checked like any other library's.
+val robolectricAndroid = configurations.create("robolectricAndroid") { isTransitive = false }
+val robolectricFolder = layout.buildDirectory.dir("robolectric")
+val copyRobolectricAndroid = tasks.register<Sync>("copyRobolectricAndroid") {
+    from(robolectricAndroid)
+    into(robolectricFolder)
+}
+
 android {
     namespace = "com.clintmod.mobiledemo.kmp"
     compileSdk {
@@ -54,6 +63,15 @@ android {
         // These start failing when Google ships something new. Dependabot reports that instead.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi")
     }
+
+    testOptions.unitTests {
+        isIncludeAndroidResources = true // the screen tests need the app's theme
+        all { test ->
+            test.dependsOn(copyRobolectricAndroid)
+            test.systemProperty("robolectric.offline", "true")
+            test.systemProperty("robolectric.dependency.dir", robolectricFolder.get().asFile.path)
+        }
+    }
 }
 
 kotlin { jvmToolchain(17) }
@@ -63,4 +81,10 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom)) // sets the version of every Compose library
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.activity.compose)
+
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    robolectricAndroid(libs.robolectric.android)
+    debugImplementation(platform(libs.androidx.compose.bom))
+    debugImplementation(libs.androidx.compose.ui.test.manifest) // an empty screen for the tests to fill
 }
